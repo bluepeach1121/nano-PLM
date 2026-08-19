@@ -24,7 +24,7 @@ from collections import Counter
 from tokeniser import ProteinTokeniser, clean_sequence
 
 
-UNIREF_50 = "https://ftp.uniprot.org/pub/databases/uniprot/uniref/uniref50/uniref50.fasta.gz"
+UNIREF_50 = "https://ftp.uniprot.org/pub/databases/uniprot/current_release/uniref/uniref50/uniref50.fasta.gz"
 
 DATASET_DIR = Path("dataset_PLM")
 FASTA_PATH = DATASET_DIR / "uniref50.fasta.gz"
