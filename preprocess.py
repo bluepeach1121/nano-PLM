@@ -24,7 +24,12 @@ from collections import Counter
 from tokeniser import ProteinTokeniser, clean_sequence
 
 
-UNIREF_50 = "https://ftp.uniprot.org/pub/databases/uniprot/current_release/uniref/uniref50/uniref50.fasta.gz"
+# UNIREF_50 = "https://ftp.uniprot.org/pub/databases/uniprot/current_release/uniref/uniref50/uniref50.fasta.gz"
+UNIREF_50 = (
+    "https://ftp.expasy.org/databases/uniprot/current_release/"
+    "uniref/uniref50/uniref50.fasta.gz"
+)
+# randomly decided to run it on 19/8/2026 and the usual link isnt working
 
 DATASET_DIR = Path("dataset_PLM")
 FASTA_PATH = DATASET_DIR / "uniref50.fasta.gz"
