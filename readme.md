@@ -1,6 +1,6 @@
 # nano-PLM
-
-This repo was my project to make a Masked Protein language Model with little LLM assistance. The rules are very similar to Stanford CS 336 and the model structure is comparable to modded-nanogpt.
+Name: Fortune Olawale, Student Number: 11377660
+This repo is my CMPE 401 project to make a Masked Protein language Model with little LLM assistance.
 The LLM is meant to:
 - Ensure I had the prequisite theory knowlegde before I started coding, by asking questions, and providing appropriate literature.
 - Guide the coding direction by suggesting options to accomplish a task and previous implemetations.
