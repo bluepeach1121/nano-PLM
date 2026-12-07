@@ -15,7 +15,7 @@ from normuon import SingleDeviceNorMuon
 #d_ff = 4 * d_model
 #approximate model size is 16 x n_layers x d_model^2
 #this one is about 16.7 million params
-BATCH_SIZE = 512 # gonna change later
+BATCH_SIZE = 128 # gonna change later
 VOCAB_SIZE = 24
 CONTEXT_LENGTH = 512
 D_MODEL = 256
