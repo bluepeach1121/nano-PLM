@@ -1,6 +1,7 @@
 # nano-PLM
 
 **CMPE 401 Self-defined Project, Fortune Olawale, 11377660**
+
 Video Link: https://drive.google.com/file/d/1Ej2wD9LCnfV2CUPB2hEAYek1s632yM_E/view?usp=sharing
 
 A lightweight masked protein language model (PLM) implemented in PyTorch and trained on a subset of UniRef50. Inspired by the [modded-nanoGPT speedrun](https://github.com/KellerJordan/modded-nanogpt), the objective is to reduce the training time required to reach an evaluation loss of **1.86** on a single GPU.
