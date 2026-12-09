@@ -1,6 +1,6 @@
 # nano-PLM
 
-**CMPE 401 Self-defined Project | Fortune Olawale**
+**CMPE 401 Self-defined Project, Fortune Olawale, 11377660**
 
 A lightweight masked protein language model (PLM) implemented in PyTorch and trained on a subset of UniRef50. Inspired by the [modded-nanoGPT speedrun](https://github.com/KellerJordan/modded-nanogpt), the objective is to reduce the training time required to reach an evaluation loss of **1.86** on a single GPU.
 
@@ -96,17 +96,12 @@ The screenshots below document a run reaching the target at step 1,900. Evaluati
 
 ![Target reached at step 1900 with evaluation loss 1.8512, accuracy 44.11 percent and elapsed time 625.1 seconds](images/target-reached.png)
 
-*Target reached in 625.1 seconds (10 min 25 s). The exact configuration of this run was not recorded in the supplied results, so it is reported separately from the optimisation benchmark.*
 
 ### GPU memory constraints
 
 The original batch size of 512 caused a CUDA out-of-memory error on a 40 GB A100, even with SDPA. A single BF16 intermediate tensor of shape `[512, 512, 1024]` required 512 MiB, and PyTorch had already allocated approximately 38.78 GiB.
 
 Reducing the batch size to **128** resolved the error. The corresponding intermediate tensor requires 128 MiB, although total GPU memory savings were not measured. Gradient accumulation and checkpointing were not implemented.
-
-### Limitations
-
-These are exploratory runs rather than a controlled multi-seed benchmark. Exact per-run batch sizes, software versions and dataset cache metadata were not supplied. Because evaluation uses five batches, changing batch size also changes the evaluation windows included. Confirm matching evaluation conditions before interpreting the observed speedup as a controlled comparison. NorMuon's effect is also confounded by the learning rate and weight decay changes.
 
 ## Installation and training
 
@@ -134,13 +129,6 @@ In Google Colab, select a GPU runtime and prefix terminal commands with `!` (use
 The scripts automatically download UniRef50 and create the cache if missing. Allow sufficient disk space and retain the dataset release and cache for reproducibility. Evaluation uses five batches every 250 steps, changing to every 50 steps below loss 2.0. Training stops at loss 1.86 or below, or after 3,500 steps.
 
 Both scripts save weights and configuration to `protein_mlm(withROPEEEE).pt`. Rename the checkpoint between runs to avoid overwriting it. Intermediate experimental variants require their historical code revisions for exact reproduction; no pretrained checkpoint was supplied.
-
-## Future work
-
-- Gradient accumulation, gradient checkpointing and dynamic padding to reduce memory requirements.
-- Controlled experiments with fixed batch sizes, evaluation windows and random seeds.
-- Separate evaluation of NorMuon, learning rate and weight decay changes.
-- Training on more UniRef50 sequences and evaluation on downstream protein tasks.
 
 ## References and code attribution
 
